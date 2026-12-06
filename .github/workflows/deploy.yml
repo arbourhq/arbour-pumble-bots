@@ -17,7 +17,7 @@ env:
   GCP_REGION: australia-southeast1
   GCP_JOB: arbour-pumble-bots
   GCP_DIGEST_JOB: ${{ vars.GCP_DIGEST_JOB }}
-  IMAGE: australia-southeast1-docker.pkg.dev/arbourhq/arbour/pumble-bots:${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+  IMAGE: australia-southeast1-docker.pkg.dev/arbourhq/pumble-bots/pumble-bots:${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
 
 jobs:
   deploy:
