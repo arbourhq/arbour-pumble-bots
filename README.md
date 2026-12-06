@@ -23,10 +23,10 @@ Set Cloud Scheduler to execute the job every five minutes using OAuth and a serv
 
 ### Deploy from GitHub
 
-Pushes to `main` run `npm test`, build the image, push it to `australia-southeast1-docker.pkg.dev/arbourhq/arbour/pumble-bots`, and update the `arbour-pumble-bots` Cloud Run job. The workflow updates the image only, so each job keeps its Cloud Run secrets, settings and schedule.
+Pushes to `main` run `npm test`, build the image, push it to `australia-southeast1-docker.pkg.dev/arbourhq/pumble-bots/pumble-bots`, and update the `arbour-pumble-bots` Cloud Run job. The workflow updates the image only, so each job keeps its Cloud Run secrets, settings and schedule.
 
 1. Set up a Google Cloud Workload Identity Federation provider for `https://token.actions.githubusercontent.com`. Map `google.subject=assertion.sub` and `attribute.repository_id=assertion.repository_id`. Restrict the provider with `assertion.repository_owner_id == '312090429' && assertion.repository_id == '1468116178' && assertion.ref == 'refs/heads/main' && assertion.event_name == 'push' && assertion.workflow_ref == 'arbourhq/arbour-pumble-bots/.github/workflows/deploy.yml@refs/heads/main'`. Grant `roles/iam.workloadIdentityUser` on the deployment service account to `principalSet://iam.googleapis.com/projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/POOL/attribute.repository_id/1468116178`. [Google Cloud Workload Identity Federation setup](https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-deployment-pipelines#github-actions)
-2. Give the deployment service account `roles/artifactregistry.writer` on the `arbour` Artifact Registry repository, `roles/run.developer` on the jobs it deploys, and `roles/iam.serviceAccountUser` on their runtime service accounts.
+2. Give the deployment service account `roles/artifactregistry.writer` on the `pumble-bots` Artifact Registry repository, `roles/run.developer` on the jobs it deploys, and `roles/iam.serviceAccountUser` on their runtime service accounts.
 3. Under **Settings → Secrets and variables → Actions → Variables**, set `GCP_WORKLOAD_IDENTITY_PROVIDER` to the full `projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/POOL/providers/PROVIDER` resource name and `GCP_DEPLOY_SERVICE_ACCOUNT` to the deployment service account email. After creating the digest job, set `GCP_DIGEST_JOB` to `arbour-weekly-digest`.
 
 ### Enable the Friday digest
